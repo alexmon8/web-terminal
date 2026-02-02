@@ -1,0 +1,17 @@
+version: '3'
+services:
+  ssh-server:
+    image: linuxserver/openssh-server
+    container_name: test-ssh-server
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - USER_NAME=testuser
+      - USER_PASSWORD=testpass
+      - PASSWORD_ACCESS=true
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./ssh-data:/config
+    restart: unless-stopped
